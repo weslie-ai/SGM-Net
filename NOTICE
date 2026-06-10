@@ -1,0 +1,16 @@
+SGM-Net Notice
+==============
+
+This repository contains SGM-Net research code for wheat-ear detection.
+
+The implementation is based on and modifies the Ultralytics detection runtime
+from https://github.com/ultralytics/ultralytics. The upstream project is
+licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+
+Major SGM-Net modifications in this repository include:
+
+- SFM blocks for spatial-frequency feature modulation.
+- GAMSA blocks for gated anisotropic multi-scale attention in the AGP-Unit.
+- Slim-Neck usage with GSConv and VoVGSCSP.
+- A-SGR regression loss implemented via ASGRLoss.
+- SGM-Net training, validation, and local-checkpoint utilities for wheat-ear detection.

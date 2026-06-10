@@ -1,0 +1,76 @@
+# SGM-Net, AGPL-3.0 license.
+# This project includes adapted detection-engine components.
+
+[build-system]
+requires = ["setuptools>=70.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# Project settings -----------------------------------------------------------------------------------------------------
+[project]
+name = "sgmnet"
+version = "0.1.0"
+description = "SGM-Net wheat-ear detection implementation for spatial-geometric modulation."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { "text" = "AGPL-3.0" }
+keywords = ["machine-learning", "deep-learning", "computer-vision", "object-detection", "wheat-ear-detection", "SGM-Net"]
+authors = [
+    { name = "SGM-Net Authors" },
+]
+maintainers = [
+    { name = "SGM-Net Authors" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+]
+
+dependencies = [
+    "numpy>=1.23.0",
+    "matplotlib>=3.3.0",
+    "opencv-python>=4.6.0",
+    "pillow>=7.1.2",
+    "pyyaml>=5.3.1",
+    "requests>=2.23.0",
+    "scipy>=1.4.1",
+    "torch>=1.8.0; sys_platform != 'win32'",
+    "torch>=1.8.0,!=2.4.0; sys_platform == 'win32'",
+    "torchvision>=0.9.0",
+    "tqdm>=4.64.0",
+    "psutil",
+    "py-cpuinfo",
+    "pandas>=1.1.4",
+    "seaborn>=0.11.0",
+    "ultralytics-thop>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+sgmnet = "sgmnet.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --basetemp=.pytest_tmp"
+
+[tool.setuptools]
+packages = { find = { where = [".", "third_party"], include = ["sgmnet", "sgmnet.*", "ultralytics", "ultralytics.*"] } }
+package-data = { "ultralytics" = ["**/*.yaml"], "sgmnet" = ["py.typed"] }
